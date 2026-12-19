@@ -1,0 +1,95 @@
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Shiftboard • 日別配置</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#182639;font:14px system-ui,"Hiragino Sans",sans-serif}header,main{padding:0 3.4vw}header,.line,nav,.group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#112743;color:white;height:62px}header b{font-size:20px;letter-spacing:-.6px}header small{color:#c0d1e5}svg{width:29px}main{max-width:1660px;margin:auto;padding-bottom:32px}.right{margin-left:auto}h1{font-size:24px;margin:0 12px 0 0}.line{margin:22px 0 16px}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #d9dfe8;border-radius:8px;padding:8px 12px;cursor:pointer}button:hover{border-color:#3261de;color:#2457c9}button:disabled{opacity:.45;cursor:default}.primary{background:#2858d8;color:white;font-weight:bold;padding:10px 20px;border:none;box-shadow:0 2px 4px #193b8720}.primary:hover{background:#1845b7;color:white}section,article,dialog{background:white;border:1px solid #dde4ee;border-radius:14px;overflow:hidden}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}article{padding:14px 19px;color:#596981;font-size:12px}article b{display:block;font-size:21px;color:#172a47;margin-top:4px}nav{padding:12px 16px;border-bottom:1px solid #e7ebf0}nav button{border:0;color:#5d6b7f;font-weight:600}.active{background:#e9f0ff;color:#2054c9}#hint,footer{font-size:12px;color:#53667c;padding:11px 18px}footer{line-height:1.9}#scroll{overflow:auto;max-height:68vh}table{border-spacing:0;width:100%;min-width:1080px;table-layout:fixed;font-size:12px;user-select:none}th,td{padding:0;text-align:center;height:39px;border-right:1px solid #edf0f5;border-bottom:1px solid #edf0f5}th{background:#f7f9fc;color:#52647b;position:sticky;top:0;z-index:2;height:34px}tr>*:first-child{width:185px;position:sticky;left:0;background:white;z-index:1;text-align:left;padding-left:16px}tr>th:first-child{z-index:3;background:#f7f9fc}tr>*:last-child{width:68px}td.name{cursor:pointer;font-weight:bold}td.name:hover{color:#2858d8}small{font-size:11px;font-weight:400;color:#65758a}.name small{float:right;margin-right:10px}.slot{background:#fafbfd;cursor:crosshair;touch-action:none}.slot:hover{outline:2px solid #577fdf;outline-offset:-2px}.slot:nth-child(odd){border-right-color:#dee5f0}.work{background:#d8e6ff;color:#244d9b}.pick{background:#779df8!important}.bar,em{border-radius:5px;font-size:11px;font-style:normal;font-weight:600;white-space:nowrap}.bar{margin:2px 1px;padding:7px 0;overflow:hidden}em{padding:4px 7px;display:inline-block;margin:2px}.R{color:#174ab2;background:#dfeaff}.S{color:#894901;background:#ffe8c2}.P{color:#09634f;background:#cff2e6}.M,.C,.D{color:#00614f;background:#a7e4d1}.B{background:#eee7fc;color:#7044ad}.peak{background:#eaf0ff;color:#2858d8}.warn{color:#984520;background:#fff1df}.ok{background:#e0f5ed;color:#167257}#notice{padding:10px 17px;font-size:13px;line-height:1.8}#notice:empty{display:none}dialog{width:420px;max-width:94vw;padding:24px;overflow:auto}dialog::backdrop{background:#13253d62}dialog h2{margin-top:0}label{display:block;margin:12px 0}input[type=checkbox]{accent-color:#2858d8;vertical-align:middle}#skills label{display:inline-block;margin:6px}#skills{margin:10px 0}#staff td{height:44px}#staff td:first-child{cursor:pointer}summary{cursor:pointer}#date{font-weight:600}#manage{margin-left:auto} @media(max-width:760px){.cards{grid-template-columns:1fr 1fr;gap:6px}article{padding:9px}header small{display:none}.right{margin-left:0}h1{font-size:19px}button{padding:7px}main{padding:0 9px}}@media print{@page{size:A4 landscape;margin:6mm}*{print-color-adjust:exact}header,button,nav,footer,.cards{display:none}#scroll{max-height:none;overflow:visible}main{padding:0}table{min-width:0}td,.bar{height:28px;font-size:10px}tr>*:first-child{width:135px}}
+.counts th{top:34px;height:36px;background:#edf2fa;color:#324869;font-size:13px}.counts th.full{background:#d5f4e9;color:#00614f}.counts th.short{background:#ffe0de;color:#a52a20}.counts th.busy{background:#ffedcc;color:#884600}.counts th:nth-child(odd){border-right-color:#ced8e4}@media print{.counts th{position:static;font-size:10px}}</style>
+<header><svg viewBox="0 0 32 32" fill="#73dec0"><rect x="1" y="3" width="9" height="26" rx="3"/><rect x="13" y="3" width="18" height="11" rx="3"/><rect x="13" y="17" width="12" height="12" rx="3"/></svg><b>Shiftboard</b><small>店舗オペレーション</small><span class=right></span><small id=save>ローカル保存</small><span>デモ店舗</span></header>
+<main><div class=line><h1>日別シフト</h1><input id=date type=date><div class="group right"><button onclick="window.print()">印刷</button><button id=csv onclick="download()">CSV 出力</button><button class=primary id=go onclick="generate()">✦　配置案を生成</button></div></div>
+<div class=cards id=cards></div>
+<section><nav><button onclick="view(0)">01　出勤登録</button><button onclick="view(1)">02　配置表</button><button onclick="view(2)">スタッフ管理</button><div id=manage></div></nav>
+<div id=notice></div><div id=hint></div><div id=scroll><table id=grid></table></div></section>
+<footer>30分単位の配置 ・ レジ2台以上、混雑時は3台を優先 ・ サービスは20時まで ・ 3号レジは20:45終了<br>値引き・ダスター・精算は品出しに含みます。ダスターは表示枠の前半15分、精算は20:30枠の後半15分です。<details><summary>試作版の条件と保存について</summary>4時間または8時間の勤務に対応。8時間勤務は原則16～17時台に連続60分の休憩を探索。レジとサービスは連続90分まで。レジの目安は4時間勤務で2～2.5時間、8時間勤務で2.5～3.5時間。シニアの品出しは30分以内を優先します。ダスターは昼と午後に各1回を優先します。値引きは学生を優先し、不足時は応援依頼を表示します。応援は未確定です。探索は候補比較方式で、最適性や解の発見を保証しません。登録情報と日ごとの出勤はこのブラウザに保存します。配置案は再読み込みで消えます。試用には架空の名前をお使いください。</details></footer></main>
+<dialog id=editor><form id=form><h2 id=title></h2><label>氏名　<input required maxlength=16 id=nm></label><label>区分　<select id=type onchange="defaults()"><option>シニア</option><option>パート</option><option>学生</option></select></label><div id=skills></div><label>固定勤務　<select id=start></select> 〜 <select id=len onchange="times()"><option value=8>4時間</option><option value=16>8時間</option></select></label><label><input type=checkbox id=usual> 固定勤務の一括入力に含める</label><hr style="border:1px solid #eee"><label><input type=checkbox id=today> 選択日に出勤</label><label>当日開始　<select id=at></select> <select id=hours onchange="times()"><option value=8>4時間</option><option value=16>8時間</option></select></label><div class=line><button type=button onclick="$('editor').close()">キャンセル</button><button class="primary right">保存</button></div></form></dialog>
+<script>
+const $=id=>document.getElementById(id),seq=n=>Array.from({length:n},(_,i)=>i),clock=t=>String(9+Math.floor(t/2)).padStart(2,'0')+':'+(['00','15','30','45'][(t*2)%4]),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),key='retailShiftDemo-v1',labels=['レジ','サービス','値引き','精算','ダスター'],roles=['シニア','パート','学生'],perms=[[1,1,0,0,1],[1,1,0,1,1],[1,0,1,1,0]],tags={R:'レジ',S:'SC',P:'品出',M:'値引',C:'精算',D:'ダス',B:'休憩','-':''},marks=[16,17,18,19,22]
+let people='田中 佐藤 山本 高橋 中村 松本 井上 木村 森 山田 吉田 小林 林 伊藤 鈴木'.split(' ').map((name,i)=>{let k=i<5?0:i<7?1:i<11?0:2,q=perms[k].slice();if(i===14)q[2]=0;return {name,k,q,s:[0,0,0,0,0,8,8,8,9,12,12,16,16,16,16][i],l:k===1?16:8,u:true}})
+let days={},tab=0,result=null,A,edit,drag
+try{let x=JSON.parse(localStorage.getItem(key));if(x)({people,days}=x)}catch{}
+$('date').value=new Date(Date.now()+32400000).toISOString().slice(0,10)
+function fixed(){return people.map(p=>p.u?[p.s,p.l]:null)}
+function save(){try{localStorage.setItem(key,JSON.stringify({people,days}))}catch{$('save').textContent='保存不可・この画面のみ'}}
+function openDay(){if(!$('date').value)$('date').value=new Date(Date.now()+32400000).toISOString().slice(0,10);A=days[$('date').value]??=fixed();changed()}
+$('date').onchange=openDay
+function changed(){result=null;save();view(0)}
+function resetDay(prev){let d=new Date($('date').value);d.setDate(d.getDate()-7);let src=prev?days[d.toISOString().slice(0,10)]:fixed();if(!src)return alert('先週の出勤記録がありません');if(confirm('当日の出勤を上書きしますか？')){A=days[$('date').value]=structuredClone(src);changed()}}
+function times(){for(let [id,l] of [['start','len'],['at','hours']]){let s=+$(id).value;$(id).innerHTML=seq(25- +$(l).value).map(t=>'<option value='+t+'>'+clock(t)+'</option>').join('');$(id).value=Math.min(s,24- +$(l).value)}}
+function defaults(q){let a=perms[$('type').selectedIndex];$('skills').innerHTML=labels.map((v,i)=>'<label><input type=checkbox '+(!a[i]?'disabled':(q||a)[i]?'checked':'')+'>'+v+'</label>').join('')}
+function staff(i){edit=i;let p=people[i]||{name:'',k:2,q:perms[2],s:16,l:8,u:true};$('title').textContent=people[i]?'スタッフ編集':'スタッフ追加';$('nm').value=p.name;$('type').selectedIndex=p.k;defaults(p.q);$('usual').checked=p.u;$('today').checked=!people[i]||!!A[i];$('len').value=p.l;$('hours').value=A[i]?.[1]||p.l;times();$('start').value=p.s;$('at').value=A[i]?.[0]??p.s;$('editor').showModal()}
+$('form').onsubmit=e=>{e.preventDefault();let name=$('nm').value.trim();if(!name||/^[=+@-]/.test(name)||people.some((p,i)=>i!==edit&&p.name===name))return alert('重複のない氏名を入力してください');if(edit===people.length)Object.values(days).forEach(a=>a.push(null));people[edit]={name,k:$('type').selectedIndex,q:Array.from($('skills').querySelectorAll('input'),x=>+x.checked),s:+$('start').value,l:+$('len').value,u:$('usual').checked};A[edit]=$('today').checked?[+$('at').value,+$('hours').value]:null;$('editor').close();changed()}
+const peak=t=>t>=4&&t<7||t>=16&&t<20
+function solve(){
+let best,seed=12345,rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296),ids=seq(people.length).filter(i=>A[i]),q=people.map(p=>p.q)
+for(let run=0;run<450;run++){
+let j=people.map(()=>''),nr=people.map(()=>0),np=nr.slice(),nm=nr.slice(),rest=nr.map(()=>-3),score=0,gaps=[],help=[],low=[],count=[],stagger=0
+for(let i of ids){let [s,l]=A[i];if(l===16){let choices=seq(13).map(x=>s+1+x).filter(x=>x>=14&&x<=19);if(!choices.length)choices=[s+7,s+8,s+9];rest[i]=choices[(Math.floor(rand()*choices.length)+stagger++)%choices.length];score+=Math.abs(16-rest[i])*2}}
+for(let t=0;t<24;t++){
+if(ids.some(i=>rest[i]===t&&j[i].endsWith('RRR'))){gaps.push(clock(t)+' レジ後の交代要確認')}
+let avail=ids.filter(i=>t>=A[i][0]&&t<A[i][0]+A[i][1]&&!(t===rest[i]||t===rest[i]+1)),r=avail.filter(i=>q[i][0]&&!j[i].endsWith('RRR')),s=t<22?avail.filter(i=>q[i][1]&&!j[i].endsWith('SSS')&&(people[i].k===0||!j[i].endsWith('RRR'))):[],extra=marks.includes(t)?'M':t===23?'C':'',m=extra?avail.filter(i=>q[i][extra==='M'?2:3]):[]
+let pick,cost=1e10
+let val=people.map((p,i)=>{let [a,l]=A[i]||[0,8];return (nr[i]-(t-a)*(l===8?.55:.41))*5+(nr[i]>=(l===8?5:7)?16:0)-(p.k===0?(np[i]?21:7):0)+(j[i].endsWith('RR')?6:j[i].endsWith('R')?-3:0)+12*rand()})
+for(let sc of [...s,-1])for(let x of [...m,-1]){
+if(sc>=0&&sc===x)continue
+let pool=r.filter(i=>i!==sc&&i!==x).sort((a,b)=>val[a]-val[b])
+let n=Math.min(pool.length,t===23?2:3)
+if(n===3&&!peak(t)&&val[pool[2]]>0)n--
+let v=(sc<0&&t<22?10000:0)+(2-Math.min(2,n))*10000+(extra&&x<0?(extra==='C'?10000:600):0)+(peak(t)&&n<3?100:0)
+if(sc>=0)v+=(people[sc].k===0?(np[sc]?-20:-9):0)+(j[sc].endsWith('S')?-5:0)+rand()*8
+if(x>=0)v+=nm[x]*3+(j[x].endsWith('M')?19:0)+rand()*9
+for(let z=0;z<n;z++)v+=val[pool[z]]
+if(v<cost){cost=v;pick=[sc,x,pool.slice(0,n)]}
+}
+let [sc,x,rr]=pick;count.push(rr.length)
+if(sc<0&&t<22)gaps.push(clock(t)+' SC不足')
+if(rr.length<2)gaps.push(clock(t)+' レジ'+(2-rr.length)+'名不足')
+else if(peak(t)&&rr.length<3)low.push(clock(t))
+if(extra&&x<0)(extra==='C'?gaps:help).push(clock(t)+(extra==='C'?' 精算不足':' 値引き'))
+for(let i=0;i<people.length;i++){let k=!avail.includes(i)?(t===rest[i]||t===rest[i]+1?'B':'-'):i===sc?'S':i===x?extra:rr.includes(i)?'R':'P'
+if(k==='R')nr[i]++;if('PMCD'.includes(k))np[i]++
+if(k==='M'){nm[i]++;if(j[i].endsWith('M'))score+=14}
+if(t&&j[i].at(-1)!==k)score++
+j[i]+=k}
+}
+let last=-9
+for(let target of [6,12]){let choice,b=1e5;for(let i of ids)if(q[i][4])for(let t=0;t<24;t++)if(j[i][t]==='P'){let v=Math.abs(t-target)+(Math.abs(t-last)<3?10:0);if(v<b){b=v;choice=[i,t]}}
+if(!choice)gaps.push('ダスター不足');else{let [i,t]=choice;j[i]=j[i].slice(0,t)+'D'+j[i].slice(t+1);last=t;score+=b*4}}
+for(let i of ids){let l=A[i][1],v=nr[i];score+=Math.max(0,(l===8?4:5)-v,v-(l===8?5:7))*10;if(people[i].k===0)score+=Math.max(0,np[i]-1)*16}
+score+=gaps.length*100000+help.length*3000+low.length*200
+if(!best||score<best.score)best={j,nr,np,gaps,help,low,count,score}
+}return best}
+function generate(){if(!A.some(Boolean))return alert('出勤スタッフを登録してください');$('go').disabled=true;$('go').textContent='計算中…';setTimeout(()=>{try{result=solve();view(1)}finally{$('go').disabled=false;$('go').textContent='✦　配置案を生成'}},25)}
+function view(v){
+if(v===1&&!result)return generate();tab=v
+document.querySelectorAll('nav>button').forEach((b,i)=>b.classList.toggle('active',v===i))
+let ids=seq(people.length),active=ids.filter(i=>A[i]),r=result
+$('manage').innerHTML=v===0?'<button onclick="resetDay(true)">先週と同じ</button> <button onclick="resetDay(false)">固定勤務を反映</button> <button onclick="staff(people.length)">＋ 追加</button>':v===2?'<button onclick="staff(people.length)">＋ スタッフ追加</button>':'<button onclick="view(0)">出勤を修正</button>'
+$('cards').innerHTML=[['出勤スタッフ',active.length+' / '+ids.length+' 名'],['実働時間',active.reduce((a,i)=>a+(A[i][1]===16?7:4),0)+' h'],['ピーク時の3台稼働',r?(7-r.low.length-r.count.filter((n,t)=>peak(t)&&n<2).length)*30+' / 210 分':'未計算'],['必須枠の不足',r?r.gaps.length+' 件':'未計算']].map(([a,b])=>'<article>'+a+'<b>'+b+'</b></article>').join('')
+let note=$('notice');note.innerHTML='';note.className=''
+if(v===1){let over=active.filter(i=>people[i].k===0&&r.np[i]>1);note.className=r.gaps.length||r.help.length?'warn':'ok';note.innerHTML=(r.gaps.length?'要修正 ・ 候補内の不足　'+r.gaps.join('、'):'✓　必須枠を確保')+(r.help.length?'<br>他部門の応援が必要（未確定）　'+r.help.join('、'):'')+(r.low.length?'<br>ピーク時に2台　'+r.low.join('、'):'')+(over.length?'<details><summary>シニアの品出しが30分を超える方　'+over.length+'名</summary>'+over.map(i=>esc(people[i].name)+' '+r.np[i]*30+'分').join('、')+'</details>':'')}
+$('hint').innerHTML=['時間帯をクリック・横ドラッグして勤務を移動（長さは固定）。名前を押すと属性・勤務時間を編集できます。',Object.entries(tags).filter(([k])=>k!=='-').map(([k,b])=>'<em class='+k+'>'+b+'</em>').join(' ')+'　SC ＝ サービス　／　ダス ＝ ダスター　／　右端はレジ合計　／　人数にカーソルを合わせると担当者を表示','名前をクリックして資格と固定勤務を編集。変更後は「固定勤務を反映」で当日に一括入力できます。'][v]
+let h='<thead><tr><th>スタッフ</th>'+(v===2?['固定勤務',...labels,'当日'].map(a=>'<th>'+a+'</th>').join(''):seq(12).map(t=>'<th colspan=2 class="'+(peak(t*2)?'peak':'')+'">'+clock(t*2)+'</th>').join('')+'<th>'+(v?'レジ':'出勤')+'</th>')+'</tr>'
+if(v===1)h+='<tr class="counts"><th>レジ人数　<small>30分ごと</small></th>'+r.count.map((n,t)=>'<th title="'+clock(t)+'–'+clock(t+1)+'　'+active.filter(i=>r.j[i][t]==='R').map(i=>esc(people[i].name)).join('・')+'" class="'+(n<2?'short':n===3?'full':peak(t)?'busy':'')+'">'+n+'人</th>').join('')+'<th>—</th></tr>'
+h+='</thead><tbody>'
+for(let i of v===1?active:ids){let p=people[i],a=A[i];h+='<tr><td class=name onclick="staff('+i+')">'+esc(p.name)+' <small>'+roles[p.k]+'</small></td>'
+if(v===2)h+='<td>'+clock(p.s)+'–'+clock(p.s+p.l)+'</td>'+p.q.map(y=>'<td>'+(y?'✓':'—')+'</td>').join('')+'<td>'+(a?'出勤':'休み')+'</td>'
+else if(!v){for(let t=0;t<24;t++){let on=a&&t>=a[0]&&t<a[0]+a[1];h+='<td data-i='+i+' data-t='+t+' class="slot '+(on?'work':'')+'">'+(on&&t===a[0]?clock(t):on&&t===a[0]+a[1]-1?clock(t+1):'')+'</td>'}
+h+='<td><input aria-label="出勤" type=checkbox '+(a?'checked':'')+' onchange="toggle('+i+',this.checked)"></td>'}
+else{for(let t=0;t<24;){let k=r.j[i][t],z=t+1;while(z<24&&r.j[i][z]===k&&!['M','D'].includes(k))z++;h+='<td colspan='+(z-t)+' title="'+clock(t)+'–'+clock(z)+'"><div class="bar '+k+'">'+tags[k]+'</div></td>';t=z}h+='<td>'+r.nr[i]/2+' h</td>'}
+h+='</tr>'}
+if(v===0)h+='<tr><td>出勤人数</td>'+seq(24).map(t=>{let n=active.filter(i=>A[i][0]<=t&&A[i][0]+A[i][1]>t).length;return '<td class="'+(n<(t<22?3:2)?'warn':peak(t)?'peak':'')+'">'+n+'</td>'}).join('')+'<td></td></tr>'
+$('grid').id='grid';$('grid').innerHTML=h+'</tbody>'}
+function toggle(i,b){A[i]=b?[people[i].s,people[i].l]:null;changed()}
+function move(e){let c=document.elementFromPoint(e.clientX,e.clientY)?.closest('.slot');if(!drag||!c)return;let t=+c.dataset.t;drag.s=Math.max(0,Math.min(24-drag.l,t-drag.offset));drag.row.querySelectorAll('.slot').forEach((x,i)=>x.classList.toggle('pick',i>=drag.s&&i<drag.s+drag.l))}
+$('grid').onpointerdown=e=>{let c=e.target.closest('.slot');if(!c)return;e.preventDefault();let i=+c.dataset.i,t=+c.dataset.t;drag={i,l:A[i]?.[1]||people[i].l,row:c.parentNode,offset:c.classList.contains('work')?t-A[i][0]:0};move(e)}
+window.onpointermove=move;window.onpointercancel=()=>{drag=null;view(tab)};window.onpointerup=()=>{if(!drag)return;A[drag.i]=[drag.s,drag.l];drag=null;changed()}
+function download(){let rows=[['氏名','区分',...seq(48).map(t=>clock(t/2))]];if(result)rows.push(['レジ人数','',...seq(48).map(t=>String(result.count[t>>1]))]);people.forEach((p,i)=>{if(!A[i])return;rows.push([p.name,roles[p.k],...seq(48).map(t=>{let z=t>>1;if(!result)return z>=A[i][0]&&z<A[i][0]+A[i][1]?'勤務':'';let k=result.j[i][z];return k==='D'?(t%2?'品出し':'品出し・ダスター'):k==='C'?(t%2?'品出し・精算':'品出し'):k==='M'?'品出し・値引き':k==='P'?'品出し':tags[k]})])});if(result)rows.push(['不足',...result.gaps],['応援依頼',...result.help]);let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.map(x=>'"'+x.replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));a.download=$('date').value+(result?'_配置':'_出勤')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+openDay()
+</script></html>
